@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="BreakSoft Consulting — independent QA consulting in Atlanta. QA health checks, release readiness, and test strategy for startups, small teams, and gaming companies. Pricing by quote." />
+<link rel="icon" href="data:," />
+<title>BreakSoft Consulting — QA Consulting in Atlanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f1f4f1;
+    --bg-softer:#f7f9f7;
+    --ink:#101613;
+    --ink-2:#2a332e;
+    --muted:#5c6a62;
+    --line:#dce3dd;
+    --line-strong:#c6d0c8;
+    --accent:#0c6b4a;
+    --accent-strong:#084c34;
+    --accent-soft:#e7f2eb;
+    --accent-mid:#cfe8d9;
+    --panel:#0e1a14;
+    --panel-ink:#eef4f0;
+    --panel-muted:#a8bcb0;
+    --panel-line:rgba(255,255,255,.14);
+    --card:#ffffff;
+    --warn-bg:#fff7e6;
+    --warn-line:#ecd9a8;
+    --warn-ink:#6b5410;
+    --shadow:0 12px 32px rgba(16,22,19,.08);
+    --shadow-lg:0 24px 56px rgba(16,22,19,.13);
+    --radius:14px;
+    --radius-lg:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c100e;
+      --bg-soft:#131916;
+      --bg-softer:#101512;
+      --ink:#edf2ef;
+      --ink-2:#d4ddd7;
+      --muted:#9aaba0;
+      --line:#25302a;
+      --line-strong:#334139;
+      --accent:#3ecf97;
+      --accent-strong:#7be3b8;
+      --accent-soft:#14281e;
+      --accent-mid:#1d3a2b;
+      --panel:#0a140f;
+      --panel-ink:#eef4f0;
+      --panel-muted:#9db4a6;
+      --card:#121815;
+      --warn-bg:#2a2210;
+      --warn-line:#57481c;
+      --warn-ink:#e8cf8a;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+      --shadow-lg:0 24px 56px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Public Sans", system-ui, -apple-system, Segoe UI, sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Libre Franklin", "Public Sans", sans-serif; line-height:1.08; letter-spacing:-.02em; margin:0; color:var(--ink)}
+  p{margin:0}
+  a{color:var(--accent); text-underline-offset:3px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:2.75rem }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600}
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink)}
+  .brand-mark{width:40px; height:40px; border-radius:10px; background:var(--accent); color:#fff; display:grid; place-items:center; font-family:"Libre Franklin",sans-serif; font-weight:900; font-size:1.05rem; letter-spacing:-.03em; flex:none}
+  @media (prefers-color-scheme: dark){ .brand-mark{color:#07130d} }
+  .brand-text{line-height:1.1}
+  .brand-text strong{font-family:"Libre Franklin",sans-serif; font-size:1.06rem; font-weight:800; letter-spacing:-.01em; display:block}
+  .brand-text span{font-size:.82rem; color:var(--muted); font-weight:500}
+  .nav-links{display:flex; align-items:center; gap:4px}
+  .nav-links a{color:var(--ink-2); text-decoration:none; font-weight:600; font-size:.95rem; padding:10px 12px; border-radius:8px; min-height:44px; display:inline-flex; align-items:center}
+  .nav-links a:hover{background:var(--bg-soft); color:var(--ink)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 20px; border-radius:10px; font-weight:700; font-size:.98rem; text-decoration:none; border:1px solid transparent; cursor:pointer; font-family:inherit; transition:transform .15s ease, background .15s ease, border-color .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#07130d} }
+  .btn-primary:hover{background:var(--accent-strong)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink); background:var(--bg-soft)}
+  .btn-sm{min-height:44px; padding:9px 16px; font-size:.92rem}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line-strong); border-radius:10px; width:44px; height:44px; min-height:44px; cursor:pointer; color:var(--ink); font-size:1.2rem; line-height:1}
+  /* Hero */
+  .hero{padding:64px 0 56px; background:var(--bg-softer); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:start}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent-mid); padding:7px 12px; border-radius:999px; font-size:.85rem; font-weight:700; margin-bottom:20px}
+  @media (prefers-color-scheme: dark){ .eyebrow{color:var(--accent)} }
+  .eyebrow i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; flex:none}
+  h1{font-size:clamp(2.4rem, 5.2vw, 3.9rem); font-weight:900; max-width:12ch}
+  h1 em{font-style:normal; color:var(--accent)}
+  .hero-sub{margin-top:20px; font-size:1.14rem; line-height:1.65; color:var(--ink-2); max-width:56ch}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .hero-note{margin-top:16px; font-size:.92rem; color:var(--muted)}
+  .hero-note strong{color:var(--ink-2)}
+  /* Report card visual */
+  .report{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); overflow:hidden}
+  .report-head{padding:18px 20px 14px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+  .report-head h3{font-size:1.02rem; font-weight:800}
+  .report-head p{font-size:.88rem; color:var(--muted); margin-top:2px}
+  .badge{flex:none; font-family:"IBM Plex Mono",monospace; font-size:.7rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent-mid); padding:5px 9px; border-radius:999px}
+  @media (prefers-color-scheme: dark){ .badge{color:var(--accent)} }
+  .report-rows{padding:8px 20px 6px}
+  .rrow{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+  .rrow:last-child{border-bottom:none}
+  .sev{flex:none; width:10px; height:10px; border-radius:50%; margin-top:8px}
+  .sev.high{background:#d64545}.sev.med{background:#e0a100}.sev.low{background:#3a9e6e}
+  .rrow strong{display:block; font-size:.96rem; line-height:1.35}
+  .rrow span{font-size:.88rem; color:var(--muted); line-height:1.45; display:block; margin-top:2px}
+  .report-foot{padding:14px 20px 18px; background:var(--bg-soft); border-top:1px solid var(--line); font-size:.9rem; color:var(--ink-2)}
+  .report-foot strong{color:var(--ink)}
+  /* Cred strip */
+  .cred{border-bottom:1px solid var(--line); background:var(--bg)}
+  .cred-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0}
+  .cred-item{padding:22px 20px; border-left:1px solid var(--line)}
+  .cred-item:first-child{border-left:none; padding-left:0}
+  .cred-item b{font-family:"Libre Franklin",sans-serif; font-size:1.35rem; font-weight:800; display:block; line-height:1.1}
+  .cred-item span{font-size:.9rem; color:var(--muted)}
+  /* Sections */
+  section{padding:72px 0}
+  .sec-head{max-width:720px; margin-bottom:36px}
+  .sec-head .mono{color:var(--accent); display:block; margin-bottom:12px}
+  h2{font-size:clamp(1.8rem, 3.4vw, 2.5rem); font-weight:800}
+  .sec-head p{margin-top:14px; font-size:1.06rem; color:var(--ink-2); line-height:1.65}
+  /* Who it helps — editorial list */
+  .helps{border-top:1px solid var(--line)}
+  .help-row{display:grid; grid-template-columns:64px 1fr 1.2fr; gap:20px; padding:26px 0; border-bottom:1px solid var(--line); align-items:start}
+  .help-num{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); font-size:.95rem; padding-top:4px}
+  .help-row h3{font-size:1.18rem; font-weight:800}
+  .help-row p{color:var(--muted); line-height:1.65}
+  .help-row p strong{color:var(--ink-2)}
+  /* Health check panel */
+  .panel-sec{padding:0 0 72px}
+  .panel{background:var(--panel); color:var(--panel-ink); border-radius:24px; padding:48px; position:relative; overflow:hidden}
+  .panel h2{color:#fff}
+  .panel .mono{color:#5fd9a8}
+  .panel-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px}
+  .panel p.lede{margin-top:16px; font-size:1.07rem; line-height:1.7; color:var(--panel-muted)}
+  .panel p.lede strong{color:#fff}
+  .panel-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  .btn-light{background:#fff; color:#0e1a14}
+  .btn-light:hover{background:#dff2e6}
+  .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.35)}
+  .btn-outline-light:hover{border-color:#fff; background:rgba(255,255,255,.06)}
+  .deliver{background:rgba(255,255,255,.05); border:1px solid var(--panel-line); border-radius:16px; padding:24px}
+  .deliver h3{color:#fff; font-size:1.05rem; font-weight:800; margin-bottom:14px}
+  .deliver ul{list-style:none; margin:0; padding:0; display:grid; gap:12px}
+  .deliver li{display:flex; gap:11px; font-size:.97rem; line-height:1.5; color:var(--panel-ink)}
+  .deliver li::before{content:"✓"; flex:none; width:22px; height:22px; border-radius:50%; background:rgba(95,217,168,.18); color:#5fd9a8; display:grid; place-items:center; font-size:.78rem; font-weight:800; margin-top:1px}
+  .panel-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:36px; padding-top:28px; border-top:1px solid var(--panel-line)}
+  .panel-meta b{display:block; font-family:"Libre Franklin",sans-serif; font-size:1.05rem; color:#fff}
+  .panel-meta span{font-size:.9rem; color:var(--panel-muted)}
+  /* Services */
+  .services{background:var(--bg-softer); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .svc-list{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .svc{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:28px}
+  .svc-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px}
+  .svc-num{font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--accent); letter-spacing:.06em}
+  .svc-tag{font-size:.78rem; font-weight:700; background:var(--accent-soft); color:var(--accent-strong); padding:4px 10px; border-radius:999px}
+  @media (prefers-color-scheme: dark){ .svc-tag{color:var(--accent)} }
+  .svc h3{font-size:1.22rem; font-weight:800; margin-bottom:10px}
+  .svc p{color:var(--muted); line-height:1.65; font-size:.99rem}
+  .svc ul{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .svc li{font-size:.95rem; color:var(--ink-2); padding-left:20px; position:relative; line-height:1.5}
+  .svc li::before{content:""; position:absolute; left:0; top:.55em; width:7px; height:7px; border-radius:2px; background:var(--accent)}
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+  .step{border-top:3px solid var(--accent); padding-top:18px}
+  .step .mono{color:var(--muted)}
+  .step h3{font-size:1.08rem; font-weight:800; margin:8px 0 8px}
+  .step p{font-size:.95rem; color:var(--muted); line-height:1.6}
+  /* About */
+  .about{background:var(--bg-softer); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start}
+  .person{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow)}
+  .avatar{width:72px; height:72px; border-radius:16px; background:var(--panel); color:#fff; display:grid; place-items:center; font-family:"Libre Franklin",sans-serif; font-weight:900; font-size:1.5rem; margin-bottom:18px}
+  .person h3{font-size:1.3rem; font-weight:800}
+  .person .role{color:var(--accent); font-weight:700; font-size:.95rem; margin-top:2px}
+  .person dl{margin:20px 0 0; display:grid; gap:0}
+  .person dl div{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-top:1px solid var(--line); font-size:.93rem}
+  .person dt{color:var(--muted); font-weight:600}
+  .person dd{margin:0; font-weight:600; text-align:right; color:var(--ink-2)}
+  .about-copy p{color:var(--ink-2); line-height:1.75; margin-bottom:16px; font-size:1.03rem}
+  .about-copy p strong{color:var(--ink)}
+  .about-copy h2{margin-bottom:20px}
+  blockquote{margin:24px 0 0; padding:20px 22px; background:var(--accent-soft); border-radius:12px; font-size:1.02rem; line-height:1.65; color:var(--ink-2)}
+  blockquote strong{color:var(--ink)}
+  /* FAQ */
+  .faq-list{max-width:820px; display:grid; gap:12px}
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  summary{cursor:pointer; list-style:none; padding:18px 20px; font-family:"Libre Franklin",sans-serif; font-weight:700; font-size:1.02rem; display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:56px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:1.4rem; font-weight:400; color:var(--accent); flex:none; line-height:1}
+  details[open ] summary::after{content:"−"}
+  details .faq-body{padding:0 20px 20px; color:var(--muted); line-height:1.7; font-size:.99rem}
+  details .faq-body strong{color:var(--ink-2)}
+  /* Contact */
+  .contact-sec{background:var(--bg-softer); border-top:1px solid var(--line)}
+  .contact-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:start}
+  .form-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow)}
+  .form-card h3{font-size:1.25rem; font-weight:800; margin-bottom:6px}
+  .form-card>p{color:var(--muted); font-size:.97rem; margin-bottom:22px}
+  .field{margin-bottom:16px}
+  label{display:block; font-weight:700; font-size:.92rem; margin-bottom:7px}
+  label span{color:var(--muted); font-weight:500}
+  input[type="text"],input[type="email"],select,textarea{width:100%; border:1px solid var(--line-strong); border-radius:10px; padding:12px 14px; font:inherit; font-size:1rem; background:var(--bg); color:var(--ink)}
+  textarea{min-height:120px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .form-status{margin-top:14px; font-size:.93rem; color:var(--accent-strong); font-weight:600; display:none}
+  @media (prefers-color-scheme: dark){ .form-status{color:var(--accent)} }
+  .side-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:26px; margin-bottom:20px}
+  .side-card h3{font-size:1.05rem; font-weight:800; margin-bottom:12px}
+  .side-card p{color:var(--muted); font-size:.96rem; line-height:1.65}
+  .contact-line{display:flex; flex-direction:column; gap:2px; padding:13px 0; border-top:1px solid var(--line)}
+  .contact-line:first-of-type{border-top:none; padding-top:4px}
+  .contact-line span{font-size:.82rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+  .contact-line a,.contact-line b{font-size:1rem; font-weight:600; color:var(--ink); text-decoration:none; word-break:break-word}
+  .contact-line a:hover{color:var(--accent); text-decoration:underline}
+  .copy-btn{margin-top:6px; align-self:flex-start; background:var(--bg-soft); border:1px solid var(--line-strong); color:var(--ink); border-radius:8px; padding:8px 14px; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer; min-height:40px}
+  .copy-btn:hover{border-color:var(--ink)}
+  /* Footer */
+  footer{border-top:1px solid var(--line); padding:36px 0 44px; background:var(--bg)}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:flex-start}
+  .foot p{font-size:.92rem; color:var(--muted); max-width:52ch; line-height:1.6}
+  .foot nav{display:flex; gap:4px; flex-wrap:wrap}
+  .foot nav a{color:var(--ink-2); text-decoration:none; font-weight:600; font-size:.92rem; padding:8px 10px; min-height:36px; display:inline-flex; align-items:center}
+  .foot nav a:hover{color:var(--accent)}
+  /* Responsive */
+  @media (max-width: 900px){
+    .hero-grid,.panel-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .cred-row{grid-template-columns:1fr 1fr}
+    .cred-item{border-left:none; padding-left:0; border-top:1px solid var(--line)}
+    .cred-item:nth-child(-n+2){border-top:none}
+    .help-row{grid-template-columns:1fr; gap:6px}
+    .svc-list{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .panel{padding:32px 24px}
+    .panel-meta{grid-template-columns:1fr; gap:12px}
+    section{padding:56px 0}
+    .hero{padding:44px 0 40px}
+  }
+  @media (max-width: 640px){
+    .nav-links{display:none; position:absolute; top:68px; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; padding:10px 16px 16px; gap:2px}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px}
+    .nav-links .btn{margin-top:8px}
+    .nav-toggle{display:grid; place-items:center}
+    header{position:relative}
+    .form-row{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .hero-ctas .btn{width:100%}
+    .panel-ctas .btn{width:100%}
+    body{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="BreakSoft Consulting — home">
+      <span class="brand-mark" aria-hidden="true">B/</span>
+      <span class="brand-text"><strong>BreakSoft Consulting</strong><span>Independent QA consulting · Atlanta, GA</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#health-check">Health Check</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="#quote">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i> Now booking new engagements</span>
+        <h1>We <em>break it first</em>, so your customers don&rsquo;t.</h1>
+        <p class="hero-sub">BreakSoft is an independent QA consulting practice for startups, small teams, and gaming companies that ship software without a dedicated QA function. You get 24 years of testing judgment — not a junior hire, not a staffing agency, and not a test script someone runs once and forgets.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#quote">Request a quote</a>
+          <a class="btn btn-ghost" href="#health-check">See the QA Health Check ↓</a>
+        </div>
+        <p class="hero-note"><strong>No published rates, on purpose.</strong> Every engagement is scoped and quoted individually — you approve the price before any work starts.</p>
+      </div>
+
+      <div class="report" aria-label="Example of what a QA health check report covers">
+        <div class="report-head">
+          <div>
+            <h3>QA Health Check — findings report</h3>
+            <p>What lands on your desk at the end of the engagement</p>
+          </div>
+          <span class="badge">Sample</span>
+        </div>
+        <div class="report-rows">
+          <div class="rrow"><span class="sev high" aria-hidden="true"></span><div><strong>Release blockers found before your customers do</strong><span>Critical paths tested the way real users — and regulators — actually hit them.</span></div></div>
+          <div class="rrow"><span class="sev med" aria-hidden="true"></span><div><strong>Gaps in regression coverage, ranked by risk</strong><span>Not a 200-line spreadsheet. A short list of what to fix first, and why.</span></div></div>
+          <div class="rrow"><span class="sev low" aria-hidden="true"></span><div><strong>A test process your team can actually keep</strong><span>Lightweight checklists and sign-off steps sized for a small team, not a 200-person QA org.</span></div></div>
+        </div>
+        <div class="report-foot"><strong>Fixed scope. One quote.</strong> Typically one to two weeks — you keep the full report either way.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDIBILITY -->
+  <div class="cred">
+    <div class="wrap cred-row">
+      <div class="cred-item"><b>24 years</b><span>in software QA &amp; systems integration testing</span></div>
+      <div class="cred-item"><b>ISTQB CTFL</b><span>certified tester, foundation level</span></div>
+      <div class="cred-item"><b>Class II &amp; compliance</b><span>regulated gaming testing at AGS and Makrö</span></div>
+      <div class="cred-item"><b>Atlanta-based</b><span>on-site in metro Atlanta · remote across the US</span></div>
+    </div>
+  </div>
+
+  <!-- WHO IT HELPS -->
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Who this is for</span>
+        <h2 id="who-h">Built for teams that ship without a QA department</h2>
+        <p>Most small companies don't need a full-time QA hire. They need senior testing judgment at the moments that matter — before a launch, before a compliance review, before a bad release costs them customers.</p>
+      </div>
+      <div class="helps">
+        <div class="help-row">
+          <span class="help-num">01</span>
+          <h3>Startups &amp; small software teams</h3>
+          <p>Your developers are testing their own work — which means nobody is testing it like an outsider. BreakSoft gives you <strong>an independent set of eyes</strong> and a release process that doesn't depend on hope.</p>
+        </div>
+        <div class="help-row">
+          <span class="help-num">02</span>
+          <h3>Gaming &amp; skill-game companies</h3>
+          <p>Multi-game boards, cabinets, and operator platforms ship into a regulated world. With <strong>Class II and compliance testing experience</strong> — and Georgia's redemption rules freshly rewritten under HB 353 — BreakSoft speaks your language from day one.</p>
+        </div>
+        <div class="help-row">
+          <span class="help-num">03</span>
+          <h3>Teams with QA that's stretched thin</h3>
+          <p>Already have testers but a release crunch, a compliance deadline, or a backlog nobody can clear? BreakSoft provides <strong>overflow and release-readiness support</strong> that plugs into your team instead of replacing it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH CHECK -->
+  <div class="panel-sec" id="health-check">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-grid">
+          <div>
+            <span class="mono">Start here · Most popular</span>
+            <h2 style="margin-top:12px">The QA Health Check</h2>
+            <p class="lede">A fixed-scope review of your product, your release process, and your test coverage — done in <strong>one to two weeks</strong>, for <strong>one quoted price</strong>. No retainer, no open-ended hourly meter, no obligation afterward.</p>
+            <p class="lede">It's the fastest honest answer to the question every small team eventually asks: <strong>“How much trouble are we actually in?”</strong></p>
+            <div class="panel-ctas">
+              <a class="btn btn-light" href="#quote">Ask for a Health Check quote</a>
+              <a class="btn btn-outline-light" href="#how">How it works</a>
+            </div>
+          </div>
+          <div class="deliver">
+            <h3>What you receive</h3>
+            <ul>
+              <li>A written findings report, prioritized by risk — not dumped in a spreadsheet</li>
+              <li>Hands-on testing of your critical user paths and release candidates</li>
+              <li>A review of your current test coverage, process, and sign-off habits</li>
+              <li>Compliance and edge-case risks flagged where they apply</li>
+              <li>A plain-language “fix this first” roadmap your team can act on immediately</li>
+              <li>A walkthrough call to go through every finding, in person or remote</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-meta">
+          <div><b>1–2 weeks</b><span>typical turnaround, start to report</span></div>
+          <div><b>Fixed scope</b><span>quoted up front — the price doesn't drift</span></div>
+          <div><b>You keep the report</b><span>yours to use whether we work together again or not</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Services</span>
+        <h2 id="svc-h">Four ways to work with BreakSoft</h2>
+        <p>Every engagement is scoped to your product and quoted individually. If you're not sure which one fits, start with the Health Check — it tells us both.</p>
+      </div>
+      <div class="svc-list">
+        <article class="svc">
+          <div class="svc-top"><span class="svc-num">SVC — 01</span><span class="svc-tag">Start here</span></div>
+          <h3>QA Health Check</h3>
+          <p>A short, fixed-scope audit of your software and how you release it. The entry point for most clients — and a complete deliverable on its own.</p>
+          <ul>
+            <li>Findings report ranked by severity and risk</li>
+            <li>Critical-path testing by a senior tester</li>
+            <li>“Fix first” roadmap for your team</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-num">SVC — 02</span></div>
+          <h3>Release Readiness &amp; Regression</h3>
+          <p>An independent go / no-go assessment before a launch, a major update, or a compliance submission — plus regression coverage where it counts.</p>
+          <ul>
+            <li>Release-candidate testing and sign-off support</li>
+            <li>Regression planning focused on real risk</li>
+            <li>Defect triage and retest verification</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-num">SVC — 03</span></div>
+          <h3>Test Strategy &amp; Process Setup</h3>
+          <p>For teams building QA from zero: a right-sized test process, practical documentation, and habits a small team will actually maintain.</p>
+          <ul>
+            <li>Test plans, cases, and checklists that get used</li>
+            <li>Defect workflow and release sign-off steps</li>
+            <li>Guidance on tools — including automation where it pays off</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top"><span class="svc-num">SVC — 04</span></div>
+          <h3>Overflow &amp; Embedded Testing</h3>
+          <p>Senior testing capacity when your team is slammed — release crunches, compliance deadlines, or a backlog that won't clear itself.</p>
+          <ul>
+            <li>Plugs into your existing team and tools</li>
+            <li>Short engagements, clearly bounded scope</li>
+            <li>Daily, direct communication — no account-manager relay</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">How it works</span>
+        <h2 id="how-h">Simple, because it should be</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="mono">Step 1</span><h3>Tell me what you're shipping</h3><p>Use the quote form below. A few sentences about your product, your timeline, and what's worrying you is plenty.</p></div>
+        <div class="step"><span class="mono">Step 2</span><h3>A short call</h3><p>We talk through your product and goals — usually 30 minutes — so the scope reflects your actual risk, not a template.</p></div>
+        <div class="step"><span class="mono">Step 3</span><h3>One clear quote</h3><p>You get a written scope and a single price. No hourly meter running, no surprise line items. You approve it, or you don't — no pressure either way.</p></div>
+        <div class="step"><span class="mono">Step 4</span><h3>Work, report, walkthrough</h3><p>The work gets done, you receive the deliverables, and we walk through the findings together so nothing gets lost in translation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div class="person">
+        <div class="avatar" aria-hidden="true">RB</div>
+        <h3>Robert &ldquo;Bobby&rdquo; Beckford</h3>
+        <p class="role">Founder &amp; Principal QA Consultant</p>
+        <dl>
+          <div><dt>Experience</dt><dd>24 years in QA</dd></div>
+          <div><dt>Most recently</dt><dd>Systems Integration Tester, Makrö</dd></div>
+          <div><dt>Before that</dt><dd>15 years at AGS / Cadillac Jack</dd></div>
+          <div><dt>Certification</dt><dd>ISTQB CTFL</dd></div>
+          <div><dt>Education</dt><dd>B.S. Computer Science, Southern Polytechnic State University</dd></div>
+          <div><dt>Based in</dt><dd>Atlanta, Georgia</dd></div>
+        </dl>
+      </div>
+      <div class="about-copy">
+        <span class="mono" style="color:var(--accent)">About</span>
+        <h2 id="about-h" style="margin-top:12px">The tester behind BreakSoft</h2>
+        <p>I'm Robert &ldquo;Bobby&rdquo; Beckford. I've spent <strong>24 years testing software where failure is expensive</strong> — casino and skill gaming, Class II systems, and compliance-driven releases where a defect in the field isn't an embarrassment, it's a regulatory problem.</p>
+        <p>At AGS (starting back when it was Cadillac Jack) and most recently at Makrö Gaming Studios as a Systems Integration Tester, I tested the systems behind the games: platforms, integrations, paytables, and the unglamorous edge cases that only show up after something ships. I also built Python test tooling along the way — including an XML paytable parser used to force bonus plays and an automated gameplay input tool.</p>
+        <p>I started BreakSoft for the companies that never get access to that kind of experience: <strong>startups and small teams shipping real products with no QA function at all</strong> — or one that's stretched past its limit. When you hire BreakSoft, you work directly with me. There's no bench, no handoff, and no junior learning on your release.</p>
+        <blockquote><strong>My rule is simple:</strong> I'd rather find your worst bug in my report than have your customers — or a regulator — find it in production.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Questions</span>
+        <h2 id="faq-h">Before you ask for a quote</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Why don't you list prices?</summary>
+          <div class="faq-body">Because honest QA pricing depends on the product: a two-person startup's web app and a multi-game gaming platform are not the same engagement. Rather than publish a rate that fits nobody, <strong>every engagement is scoped and quoted individually</strong> — you see the full price in writing and approve it before any work begins. Asking for a quote costs nothing and commits you to nothing.</div>
+        </details>
+        <details>
+          <summary>What does the QA Health Check include?</summary>
+          <div class="faq-body">Hands-on testing of your critical paths, a review of your test coverage and release process, and a written findings report prioritized by risk with a “fix this first” roadmap — plus a walkthrough call. It typically runs <strong>one to two weeks</strong> at a fixed, quoted price, and the report is yours to keep either way.</div>
+        </details>
+        <details>
+          <summary>Do you only work with gaming companies?</summary>
+          <div class="faq-body">No. Gaming is where my deepest experience sits — Class II, compliance, platforms, and integrations — but the Health Check, release readiness, and process work apply to <strong>any startup or small team shipping software without a dedicated QA function</strong>. If your product is a poor fit for my background, I'll tell you on the first call rather than take the engagement.</div>
+        </details>
+        <details>
+          <summary>Are you a staffing agency? Who actually does the work?</summary>
+          <div class="faq-body">Neither an agency nor a bench. BreakSoft is an independent practice — <strong>you work directly with Robert &ldquo;Bobby&rdquo; Beckford</strong>, the person whose 24 years of experience you're hiring. No handoffs, no account managers, no substitution.</div>
+        </details>
+        <details>
+          <summary>Where do you work — on-site or remote?</summary>
+          <div class="faq-body">Both. I'm based in <strong>Atlanta</strong> and available on-site in the metro area, and I work remotely with teams across the US. Hardware-dependent gaming testing may need on-site or shipped-hardware arrangements — we'll sort that out in the scope.</div>
+        </details>
+        <details>
+          <summary>How fast can you start?</summary>
+          <div class="faq-body">It depends on the current book of work. The quote form asks about your timeline for exactly this reason — if your release date is fixed, say so, and I'll tell you honestly whether I can meet it before you commit to anything.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE -->
+  <section class="contact-sec" id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono">Request a quote</span>
+        <h2 id="quote-h">Tell me what you're shipping</h2>
+        <p>Fill this in and it opens a pre-written email in your mail app — nothing is sent until you hit send there. Prefer to write your own? My email and LinkedIn are right beside the form.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="form-card">
+          <h3>Quote request</h3>
+          <p>Two minutes now saves a week of back-and-forth later.</p>
+          <form id="quoteForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="fName">Your name</label>
+                <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Jane Smith" />
+              </div>
+              <div class="field">
+                <label for="fCompany">Company <span>(optional)</span></label>
+                <input type="text" id="fCompany" name="company" autocomplete="organization" placeholder="Acme Games, Inc." />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fEmail">Your email</label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" required placeholder="you@company.com" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fService">What do you need?</label>
+                <select id="fService" name="service">
+                  <option>QA Health Check</option>
+                  <option>Release Readiness &amp; Regression</option>
+                  <option>Test Strategy &amp; Process Setup</option>
+                  <option>Overflow &amp; Embedded Testing</option>
+                  <option>Not sure yet — advise me</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fTimeline">Timeline <span>(optional)</span></label>
+                <select id="fTimeline" name="timeline">
+                  <option>No fixed date</option>
+                  <option>Within the next month</option>
+                  <option>1–3 months out</option>
+                  <option>Urgent — release is close</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fDetails">About your product &amp; what worries you</label>
+              <textarea id="fDetails" name="details" required placeholder="What are you building, who uses it, and what's the release or risk you're thinking about?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Compose my quote request email →</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+        <div>
+          <div class="side-card">
+            <h3>Reach me directly</h3>
+            <div class="contact-line">
+              <span>Email</span>
+              <a href="mailto:rvb9402@gmail.com">rvb9402@gmail.com</a>
+              <button class="copy-btn" id="copyEmail" type="button">Copy email address</button>
+            </div>
+            <div class="contact-line">
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/robert-beckford-89466b" target="_blank" rel="noopener">Robert &ldquo;Bobby&rdquo; Beckford on LinkedIn ↗</a>
+            </div>
+            <div class="contact-line">
+              <span>Location</span>
+              <b>Atlanta, Georgia — on-site locally, remote across the US</b>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>What happens next</h3>
+            <p>I read every request myself and reply personally — usually within one business day — with any quick questions and a time for a short scoping call. Your quote follows in writing. No newsletters, no sales sequence, no obligation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p><strong style="color:var(--ink)">BreakSoft Consulting</strong> · Independent QA consulting by Robert &ldquo;Bobby&rdquo; Beckford · Atlanta, Georgia<br />breaksoftconsulting.com — QA health checks, release readiness, and test strategy for startups, small teams, and gaming companies. All engagements quoted individually.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#health-check">Health Check</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#quote">Request a quote</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.textContent = '☰'; }
+  });
+
+  var copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', function(){
+    var email = 'rvb9402@gmail.com';
+    function done(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy email address'; }, 2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ copyBtn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  var form = document.getElementById('quoteForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var company = document.getElementById('fCompany').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var service = document.getElementById('fService').value;
+    var timeline = document.getElementById('fTimeline').value;
+    var details = document.getElementById('fDetails').value.trim();
+    if(!name || !email || !details){
+      status.style.display = 'block';
+      status.textContent = 'Please add your name, email, and a few words about your product so I can quote it properly.';
+      return;
+    }
+    var subject = 'Quote request — ' + service + (company ? ' — ' + company : '');
+    var lines = [
+      'Hi Bobby,',
+      '',
+      'I\'d like a quote for: ' + service,
+      'Timeline: ' + timeline,
+      '',
+      'About our product and what we\'re concerned about:',
+      details,
+      '',
+      '— ' + name + (company ? ', ' + company : ''),
+      'Reply to: ' + email
+    ];
+    var href = 'mailto:rvb9402@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    status.style.display = 'block';
+    status.textContent = 'Opening your mail app with the request ready to send…';
+    var mailLink = document.createElement('a');
+    mailLink.href = href;
+    mailLink.style.display = 'none';
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+  });
+})();
+</script>
+</body>
+</html>
