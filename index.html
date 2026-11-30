@@ -587,7 +587,7 @@
             <h3>Reach me directly</h3>
             <div class="contact-line">
               <span>Email</span>
-              <a href="mailto:rvb9402@gmail.com">rvb9402@gmail.com</a>
+              <a href="mailto:bobby@breaksoftconsulting.com">bobby@breaksoftconsulting.com</a>
               <button class="copy-btn" id="copyEmail" type="button">Copy email address</button>
             </div>
             <div class="contact-line">
@@ -639,7 +639,7 @@
 
   var copyBtn = document.getElementById('copyEmail');
   copyBtn.addEventListener('click', function(){
-    var email = 'rvb9402@gmail.com';
+    var email = 'bobby@breaksoftconsulting.com';
     function done(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy email address'; }, 2200); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
@@ -681,7 +681,7 @@
       '— ' + name + (company ? ', ' + company : ''),
       'Reply to: ' + email
     ];
-    var href = 'mailto:rvb9402@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    var href = 'mailto:bobby@breaksoftconsulting.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     status.style.display = 'block';
     status.textContent = 'Opening your mail app with the request ready to send…';
     var mailLink = document.createElement('a');
