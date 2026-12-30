@@ -186,6 +186,7 @@
   .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start}
   .person{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow)}
   .avatar{width:72px; height:72px; border-radius:16px; background:var(--panel); color:#fff; display:grid; place-items:center; font-family:"Libre Franklin",sans-serif; font-weight:900; font-size:1.5rem; margin-bottom:18px}
+  .person-photo{width:100%;  aspect-ratio:4/3;  object-fit:cover;  object-position:center  22%;  border-radius:12px;  margin-bottom:18px;  display:block}
   .person h3{font-size:1.3rem; font-weight:800}
   .person .role{color:var(--accent); font-weight:700; font-size:.95rem; margin-top:2px}
   .person dl{margin:20px 0 0; display:grid; gap:0}
@@ -467,7 +468,7 @@
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
       <div class="person">
-        <div class="avatar" aria-hidden="true">RB</div>
+        <img  class="person-photo"  src="bobby-beckford.jpg"  alt="Robert  &ldquo;Bobby&rdquo;  Beckford,  founder  of  BreakSoft  Consulting">
         <h3>Robert &ldquo;Bobby&rdquo; Beckford</h3>
         <p class="role">Founder &amp; Principal QA Consultant</p>
         <dl>
